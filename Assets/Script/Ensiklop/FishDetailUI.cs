@@ -13,11 +13,13 @@ public class FishDetailUI : MonoBehaviour
 
     public void ShowDetail(FishData fish, bool unlocked)
     {
-        fishImage.sprite = fish.fishIcon;
+        if (fish == null)
+            return;
 
         if (unlocked)
         {
-            fishImage.color = Color.white;
+            if (fish.unlockedIcon != null)
+                fishImage.sprite = fish.unlockedIcon;
 
             fishName.text = fish.fishName;
             fishDescription.text = fish.description;
@@ -25,11 +27,14 @@ public class FishDetailUI : MonoBehaviour
         }
         else
         {
-            fishImage.color = Color.gray;
+            if (fish.lockedIcon != null)
+                fishImage.sprite = fish.lockedIcon;
 
             fishName.text = "???";
             fishDescription.text = "Ikan ini belum ditemukan.";
-            fishRarity.text = "Unknown";
+            fishRarity.text = "???";
         }
+
+        fishImage.color = Color.white;
     }
 }

@@ -16,7 +16,9 @@ MonoBehaviour:
   description: Parrot Fish
   fishPrefab: {fileID: 3821462079908814525, guid: 5bfba5b00b9361a4ebd659236b6e2562, type: 3}
   rarity: 0
-  minWeight: 0.2
-  maxWeight: 1
-  sellPrice: 50
+  minSizeMultiplier: 0.5
+  maxSizeMultiplier: 1.5
+  basePrice: 20
   fightStrength: 10
+  lockedIcon: {fileID: 21300000, guid: a0925832b21d08b4ea0aa683a9b06215, type: 3}
+  unlockedIcon: {fileID: 21300000, guid: 494ec91e791104a46919658a268a5965, type: 3}

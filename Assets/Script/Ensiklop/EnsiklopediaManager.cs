@@ -12,54 +12,31 @@ public class EncyclopediaManager : MonoBehaviour
     public GameObject fishSlotPrefab;
     public FishDetailUI detailUI;
 
-    private HashSet<string> caughtFish = new HashSet<string>();
-
     private const string SAVE_PREFIX = "FishUnlocked_";
-
-    private void OnEnable()
-    {
-        FishingState.OnFishCaught += RegisterCaughtFish;
-    }
-
-    private void OnDisable()
-    {
-        FishingState.OnFishCaught -= RegisterCaughtFish;
-    }
 
     private void Start()
     {
-        LoadCollection();
         GenerateFishSlots();
 
-        if (allFish.Count > 0)
+        if (allFish.Count > 0 && allFish[0] != null)
             ShowFishDetail(allFish[0]);
-    }
-
-    private void LoadCollection()
-    {
-        caughtFish.Clear();
-
-        foreach (FishData fish in allFish)
-        {
-            if (fish == null) continue;
-
-            if (PlayerPrefs.GetInt(SAVE_PREFIX + fish.name, 0) == 1)
-            {
-                caughtFish.Add(fish.name);
-            }
-        }
     }
 
     private void GenerateFishSlots()
     {
-        foreach (Transform child in fishGrid)
+        if (fishGrid == null || fishSlotPrefab == null)
         {
-            Destroy(child.gameObject);
+            Debug.LogError("FishGrid atau FishSlotPrefab belum diisi!");
+            return;
         }
+
+        foreach (Transform child in fishGrid)
+            Destroy(child.gameObject);
 
         foreach (FishData fish in allFish)
         {
-            if (fish == null) continue;
+            if (fish == null)
+                continue;
 
             GameObject slotObject = Instantiate(
                 fishSlotPrefab,
@@ -68,42 +45,27 @@ public class EncyclopediaManager : MonoBehaviour
 
             FishSlotUI slot = slotObject.GetComponent<FishSlotUI>();
 
+            if (slot == null)
+            {
+                Debug.LogError("FishSlot tidak memiliki FishSlotUI!");
+                continue;
+            }
+
             bool unlocked = IsFishUnlocked(fish);
 
             slot.Setup(fish, unlocked, ShowFishDetail);
         }
     }
 
-    private void RegisterCaughtFish(FishData fish)
-    {
-        if (fish == null) return;
-
-        // Cek apakah ikan ada di database
-        if (!allFish.Contains(fish))
-        {
-            Debug.LogWarning(
-                fish.fishName + " belum terdaftar di Fish Database."
-            );
-            return;
-        }
-
-        // Tidak perlu membuka ulang ikan yang sudah ditemukan
-        if (caughtFish.Contains(fish.name))
-            return;
-
-        caughtFish.Add(fish.name);
-
-        PlayerPrefs.SetInt(SAVE_PREFIX + fish.name, 1);
-        PlayerPrefs.Save();
-
-        Debug.Log("Encyclopedia unlocked: " + fish.fishName);
-
-        GenerateFishSlots();
-    }
-
     public bool IsFishUnlocked(FishData fish)
     {
-        return fish != null && caughtFish.Contains(fish.name);
+        if (fish == null)
+            return false;
+
+        return PlayerPrefs.GetInt(
+            SAVE_PREFIX + fish.name,
+            0
+        ) == 1;
     }
 
     public void ShowFishDetail(FishData fish)

@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public enum FishRarity
@@ -39,5 +40,6 @@ public class FishData : ScriptableObject
     public float fightStrength = 1f;
 
     [Header("Encyclopedia")]
-    public Sprite fishIcon;
+    public Sprite lockedIcon;
+    public Sprite unlockedIcon;
 }

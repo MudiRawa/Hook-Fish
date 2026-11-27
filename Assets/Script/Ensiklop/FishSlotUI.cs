@@ -21,12 +21,18 @@ public class FishSlotUI : MonoBehaviour
         currentFish = fish;
         onSelected = callback;
 
-        fishImage.sprite = fish.fishIcon;
+        if (unlocked)
+        {
+            if (fish.unlockedIcon != null)
+                fishImage.sprite = fish.unlockedIcon;
+        }
+        else
+        {
+            if (fish.lockedIcon != null)
+                fishImage.sprite = fish.lockedIcon;
+        }
 
-        // Ikan terkunci menjadi siluet abu-abu
-        fishImage.color = unlocked
-            ? Color.white
-            : Color.gray;
+        fishImage.color = Color.white;
 
         button.onClick.RemoveAllListeners();
 

@@ -20,3 +20,5 @@ MonoBehaviour:
   maxSizeMultiplier: 1.5
   basePrice: 35
   fightStrength: 40
+  lockedIcon: {fileID: 21300000, guid: d970dbc917c27e8448830d70c35ed0b4, type: 3}
+  unlockedIcon: {fileID: 21300000, guid: acea3483d63ecfe4eaf1d373cbe91432, type: 3}

@@ -9,7 +9,6 @@ public class FishingState : MonoBehaviour
     public float CurrentFishSize { get; private set; }
     public static FishData LastCaughtFish { get; private set; }
     public static float LastCaughtFishSize { get; private set; }
-    public static event Action<FishData> OnFishCaught;
     [Header("Catch VFX")]
     public GameObject catchVFXPrefab;
     public GameObject fishTrailPrefab;
@@ -77,13 +76,16 @@ public class FishingState : MonoBehaviour
         if (CurrentFish == null)
             return;
 
-        LastCaughtFish =
-            CurrentFish;
+        LastCaughtFish = CurrentFish;
+        LastCaughtFishSize = CurrentFishSize;
 
-        LastCaughtFishSize =
-            CurrentFishSize;
+        // Simpan ikan ke Encyclopedia
+        string saveKey = "FishUnlocked_" + CurrentFish.name;
 
-        OnFishCaught?.Invoke(LastCaughtFish);
+        PlayerPrefs.SetInt(saveKey, 1);
+        PlayerPrefs.Save();
+
+        Debug.Log("Ikan berhasil di-unlock: " + CurrentFish.fishName);
 
         Debug.Log(
             "Ikan berhasil ditangkap: " +
