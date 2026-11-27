@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 
 public class FishingState : MonoBehaviour
 {
@@ -8,6 +9,7 @@ public class FishingState : MonoBehaviour
     public float CurrentFishSize { get; private set; }
     public static FishData LastCaughtFish { get; private set; }
     public static float LastCaughtFishSize { get; private set; }
+    public static event Action<FishData> OnFishCaught;
     [Header("Catch VFX")]
     public GameObject catchVFXPrefab;
     public GameObject fishTrailPrefab;
@@ -80,6 +82,8 @@ public class FishingState : MonoBehaviour
 
         LastCaughtFishSize =
             CurrentFishSize;
+
+        OnFishCaught?.Invoke(LastCaughtFish);
 
         Debug.Log(
             "Ikan berhasil ditangkap: " +

@@ -37,4 +37,7 @@ public class FishData : ScriptableObject
     [Header("Fight")]
     [Range(1f, 100f)]
     public float fightStrength = 1f;
+
+    [Header("Encyclopedia")]
+    public Sprite fishIcon;
 }
